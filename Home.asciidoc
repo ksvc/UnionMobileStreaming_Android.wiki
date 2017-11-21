@@ -13,6 +13,11 @@ CDN联盟Android端推流SDK使用模块化的方式构建，可以灵活的接�
 ./build.sh
 ```
 
+== 运行环境
+
+* 最低支持版本为Android 4.4 (API level 19)
+* 支持的CPU架构：armv7, arm64, x86
+
 == 工程结构
 :demo: https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/demo[demo]
 :UnionStreamer: https://github.com/ksvc/UnionMobileStreaming_Android/blob/master/demo/src/main/java/org/opencdnunion/media/streamer/kit/UnionStreamer.java[UnionStreamer.java]

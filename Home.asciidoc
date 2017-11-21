@@ -129,10 +129,10 @@ Sink端一般需要在该回调中进行一些初始化的工作。
 NOTE: AudioPlayerCapture模块暂未实现，将在后续版本加入。
 
 .UnionStreamer组织结构图（可以在新标签页中查看大图）
-image::http://g.gravizo.com/source/svg/ksystreamer_digraph?https://raw.githubusercontent.com/wiki/ksvc/UnionMobileStreaming_Android/Home.asciidoc[KSYStreamer组织结构图]
+image::http://g.gravizo.com/source/svg/unionstreamer_digraph?https://raw.githubusercontent.com/wiki/ksvc/UnionMobileStreaming_Android/Home.asciidoc[KSYStreamer组织结构图]
 
 ////
-ksystreamer_digraph
+unionstreamer_digraph
 digraph G {
     rankdir = LR;
     compound = true;
@@ -210,5 +210,5 @@ digraph G {
     AVAdapter -> RtmpPublisher [ltail=cluster_AudioEncoderMgt, lhead=cluster_Publisher];
     /*{rank=same; CameraCapture, AudioCapture};*/
 }
-ksystreamer_digraph
+unionstreamer_digraph
 ////

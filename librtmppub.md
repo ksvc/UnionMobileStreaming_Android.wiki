@@ -4,8 +4,7 @@
 
 ### 推流接口说明
 
-UnionPublisher模块中可任意添加私有的推流协议，您只需要实现[UnionPublisher][1]协议即可。
-
+UnionPublisher模块中可任意添加私有的推流协议。
 工程中提供了下面支持的推流协议包括：
 
 * [rtmp - 基于librtmp开发](https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/publisher/package-summary.html)

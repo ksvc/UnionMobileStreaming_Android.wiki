@@ -42,7 +42,7 @@ https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/fdkaacencoder[f
 +
 编码器获取到一帧编码后的数据后，需要调用 `sendEncodedPacket(ByteBuffer data, long dts, long pts, int flags)` 接口来将其发送至下一级模块。
 
-== 相关的一些说明
+== 需要注意的一些点
 
 * 需要实现的各个抽象方法均在基类创建的单一编码线程中被调用，基类已实现异步化操作。
 * AAC音频编码器打开后输出的第一帧必须是flag中带有AVConst.FLAG_CODEC_CONFIG标记的AAC header信息。

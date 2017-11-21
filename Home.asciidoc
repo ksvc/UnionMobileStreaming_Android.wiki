@@ -50,6 +50,8 @@ CDN联盟Android端推流SDK使用模块化的方式构建，可以灵活的接�
 :ImgTexFrame: https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/framework/ImgTexFrame.html[ImgTexFrame]
 :ImgBufFrame: https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/framework/ImgBufFrame.html[ImgBufFrame]
 :AudioBufFrame: https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/framework/AudioBufFrame.html[AudioBufFrame]
+:ImgPacket: https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/framework/ImgPacket.html[ImgPacket]
+:AudioPacket: https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/framework/AudioPacket.html[AudioPacket]
 
 === 关键结构说明
 
@@ -59,6 +61,8 @@ CDN联盟Android端推流SDK使用模块化的方式构建，可以灵活的接�
 * {ImgTexFrame}: GPU图像帧的定义，包含了图像的格式及textureid等信息
 * {ImgBufFrame}: 使用ByteBuffer存储的RAW图像帧的定义，包含RGBA/YUV等格式的图像
 * {AudioBufFrame}: PCM音频数据的定义
+* {ImgPacket}: 编码后的视频帧格式定义
+* {AudioPacket}: 编码后的音频帧格式定义
 
 === 使用Pin来连接各个模块
 

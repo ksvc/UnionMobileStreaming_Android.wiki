@@ -1,6 +1,6 @@
 = UnionMobileStreaming_Android
-//:numbered:
-//:toc: left
+:numbered:
+:toc: left
 :icons: font
 :source-highlighter: pygments
 

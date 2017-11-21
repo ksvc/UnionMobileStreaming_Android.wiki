@@ -48,3 +48,57 @@ https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/fdkaacencoder[f
 * AAC音频编码器打开后输出的第一帧必须是flag中带有AVConst.FLAG_CODEC_CONFIG标记的AAC header信息。
 * H264/265视频编码器打开后输出的第一帧必须是flag中带有AVConst.FLAG_CODEC_CONFIG标记的SPS/PPS等数据。
 * 视频编码后的数据必须是一个完整的frame。
+* 视频编码后输出的数据，关键帧必须在flag参数中有AVConst.FLAG_KEY_FRAME标记。
+
+== kit类集成
+
+参考 https://github.com/ksvc/UnionMobileStreaming_Android/blob/master/demo/src/main/java/org/opencdnunion/media/streamer/kit/UnionStreamer.java[UnionStreamer.java] 中 `switchVideoEncoder(), switchAudioEncoder` 中的实现。
+
+[source, java]
+----
+protected void switchAudioEncoder() {
+    AudioEncodeConfig encodeConfig = null;
+    if (mAudioEncoder != null) {
+        encodeConfig = (AudioEncodeConfig) mAudioEncoder.getEncodeConfig();
+        mAudioEncoder.getSrcPin().disconnect(false);
+        mAudioMixer.getSrcPin().disconnect(mAudioEncoder.getSinkPin(), true);
+    }
+    if (mAudioEncodeMethod == StreamerConstants.ENCODE_METHOD_HARDWARE) {
+        mAudioEncoder = new MediaCodecAudioEncoder();
+    } else {
+        mAudioEncoder = new FdkAACEncoder();
+    }
+    // avAdaptor
+    mAudioEncoder.getSrcPin().connect(mAVAdapter.getAudioSink());
+    mAudioMixer.getSrcPin().connect(mAudioEncoder.getSinkPin());
+    mAudioEncoder.setEncoderListener(mEncoderListener);
+    if (encodeConfig != null) {
+        mAudioEncoder.configure(encodeConfig);
+    }
+}
+
+protected void switchVideoEncoder() {
+    VideoEncodeConfig encodeConfig = null;
+    if (mVideoEncoder != null) {
+        encodeConfig = (VideoEncodeConfig) mVideoEncoder.getEncodeConfig();
+        mVideoEncoder.getSrcPin().disconnect(false);
+        mImgTexMixer.getSrcPin().disconnect(true);
+    }
+    if (mVideoEncodeMethod == StreamerConstants.ENCODE_METHOD_HARDWARE) {
+        mVideoEncoder = new MediaCodecSurfaceEncoder(mGLRender);
+        mImgTexMixer.getSrcPin().connect(mVideoEncoder.getSinkPin());
+    } else {
+        mImgTexToBuf = new ImgTexToBuf(mGLRender);
+        mVideoEncoder = new X264Encoder();
+        mImgTexToBuf.getSrcPin().connect(mVideoEncoder.getSinkPin());
+        mImgTexMixer.getSrcPin().connect(mImgTexToBuf.getSinkPin());
+    }
+    mVideoEncoder.getSrcPin().connect(mAVAdapter.getVideoSink());
+    mVideoEncoder.setEncoderListener(mEncoderListener);
+    if (encodeConfig != null) {
+        mVideoEncoder.configure(encodeConfig);
+    }
+}
+----
+
+此处做一些说明，硬编的MediaCodecSurfaceEncoder接受的输入frame类型为ImgTexFrame, 可以直接接受GPU处理后的数据，而基于VideoBufEncoderBase的视频编码实例接受的输入类型为ImgBufFrame, 需要前置一个ImgTexToBuf模块完成转换。

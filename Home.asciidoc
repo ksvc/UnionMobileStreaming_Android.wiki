@@ -204,8 +204,10 @@ digraph G {
     AudioResampleFilter -> AudioMixer;
     AudioPlayerCapture -> AudioMixer;
     AudioMixer -> AVCodecAudioEncoder [lhead=cluster_AudioEncoderMgt];
-    MediaCodecAudioEncoder -> RtmpPublisher [ltail=cluster_AudioEncoderMgt, lhead=cluster_Publisher];
-    MediaCodecSurfaceEncoder -> RtmpPublisher [ltail=cluster_VideoEncoderMgt, lhead=cluster_Publisher];
+    AVAdapter [label="AVAdapter\nAV交织、\n网络自适应"];
+    MediaCodecAudioEncoder -> AVAdapter
+    MediaCodecSurfaceEncoder -> AVAdapter
+    AVAdapter -> RtmpPublisher [ltail=cluster_AudioEncoderMgt, lhead=cluster_Publisher];
     /*{rank=same; CameraCapture, AudioCapture};*/
 }
 ksystreamer_digraph

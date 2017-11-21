@@ -101,4 +101,4 @@ protected void switchVideoEncoder() {
 }
 ----
 
-此处做一些说明，硬编的MediaCodecSurfaceEncoder接受的输入frame类型为ImgTexFrame, 可以直接接受GPU处理后的数据，而基于VideoBufEncoderBase的视频编码实例接受的输入类型为ImgBufFrame, 需要前置一个ImgTexToBuf模块完成转换。
+NOTE: 硬编的MediaCodecSurfaceEncoder接受的输入frame类型为ImgTexFrame, 可以直接接受GPU处理后的数据，而基于VideoBufEncoderBase的视频编码实例接受的输入类型为ImgBufFrame, 需要前置一个ImgTexToBuf模块完成转换。

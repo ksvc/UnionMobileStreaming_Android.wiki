@@ -120,3 +120,91 @@ Sink端一般需要在该回调中进行一些初始化的工作。
 * 处理onFrameAvailable
 ** 包含SrcPin的模块需要在新的一帧数据ready时触发onFrameAvailable;
 ** 包含SinkPin的模块在onFrameAvailable中可以获取新的一帧数据；
+
+=== SDK各模块的连接方式
+:UnionStreamer: https://github.com/ksvc/UnionMobileStreaming_Android/blob/master/demo/src/main/java/org/opencdnunion/media/streamer/kit/UnionStreamer.java[UnionStreamer]
+
+{UnionStreamer} 类将SDK中以及各个自定义模块串联起来，提供一套完整的推流功能，可以参见其源码及下面的框图来理解SDK中各个模块的连接方式。
+
+.{UnionStreamer} 组织结构图（可以在新标签页中查看大图）
+image::http://g.gravizo.com/source/svg/ksystreamer_digraph?https://raw.githubusercontent.com/wiki/ksvc/UnionMobileStreaming_Android/Home.asciidoc[KSYStreamer组织结构图]
+
+////
+ksystreamer_digraph
+digraph G {
+    rankdir = LR;
+    compound = true;
+    fontname="PingFang SC";
+    fontsize=12;
+    node [shape=record, color="deepskyblue", style="filled", fillcolor="skyblue", fontname="PingFang SC", fontsize=12]
+    edge [fontname="PingFang SC", fontsize=10]
+    CameraCapture [label="CameraCapture\n摄像头采集\n(采集分辨率)"];
+    WaterMarkCapture [label="WaterMarkCapture\nLogo/时间戳"];
+    ImgTexScaleFilter [label="ImgTexScaleFilter\n缩放/裁剪\n(预览分辨率)"];
+    subgraph cluster_GpuFilter {
+        label="ImgTexFilterMgt\n(支持多级级联)";
+        color="lightcyan2";
+        bgcolor="lightcyan";
+        GFilter1 [label="GpuFilter1"];
+        GFilterN [label="GpuFilterN"];
+        /*GFilter1 -> GFilterN [style="dashed"];*/
+    }
+    subgraph cluster_ImgTexMixer {
+        label="图像混合"
+        color="lightcyan2";
+        bgcolor="lightcyan";
+        ImgTexMixerPreview [label="ImgTexMixer\n(预览分辨率)"];
+        ImgTexMixerStreamer [label="ImgTexMixer\n(推流分辨率)"];
+    }
+    ImgTexPreview [label="ImgTexPreview\n图像预览"]
+    AudioCapture [label="AudioCapture\n麦克风采集\n"];
+    AudioPlayerCapture [label="AudioPlayerCapture\n音频播放采集"]
+    subgraph cluster_AFilter {
+        label="AudioFilterMgt\n(支持多级级联)";
+        color="lightcyan2";
+        bgcolor="lightcyan";
+        AFilter1 [label="AudioFilter1"];
+        AFilterN [label="AudioFilterN"];
+        /*AFilter1 -> AFilterN [style="dashed"];*/
+    }
+    AudioPreview [label="AudioPreview\n耳返"]
+    AudioResampleFilter [label="AudioResampleFilter\n音频重采样"];
+    AudioMixer [label="\nAudioMixer\n混音\n\n"];
+    subgraph cluster_VideoEncoderMgt {
+        label="\nVideoEncoder";
+        color="lightcyan2";
+        bgcolor="lightcyan";
+        AVCodecVideoEncoder [label="X264Encoder\n软编"];
+        MediaCodecSurfaceEncoder [label="MediaCodec\nSurfaceEncoder\n硬编"];
+    }
+    subgraph cluster_AudioEncoderMgt {
+        label="\nAudioEncoder";
+        color="lightcyan2";
+        bgcolor="lightcyan";
+        AVCodecAudioEncoder [label="FdkAACEncoder\n软编"];
+        MediaCodecAudioEncoder [label="MediaCodec\nAudioEncoder\n硬编"];
+    }
+    subgraph cluster_Publisher {
+        label="\nPublisher";
+        color="lightcyan2";
+        bgcolor="lightcyan";
+        RtmpPublisher [label="RtmpPublisher\n(Rtmp推流)"];
+    }
+    CameraCapture -> ImgTexScaleFilter;
+    ImgTexScaleFilter -> GFilter1 [lhead=cluster_GpuFilter];
+    GFilterN -> ImgTexMixerStreamer [ltail=cluster_GpuFilter, lhead=cluster_ImgTexMixer];
+    WaterMarkCapture -> ImgTexMixerStreamer [lhead=cluster_ImgTexMixer];
+    ImgTexMixerPreview -> ImgTexPreview;
+    ImgTexMixerStreamer -> MediaCodecSurfaceEncoder [lhead=cluster_VideoEncoderMgt];
+    AudioCapture -> AFilter1 [lhead=cluster_AFilter];
+    AFilterN -> AudioPreview [ltail=cluster_AFilter];
+    AFilterN -> AudioResampleFilter [ltail=cluster_AFilter];
+    AudioResampleFilter -> AudioMixer;
+    AudioPlayerCapture -> AudioMixer;
+    AudioMixer -> AVCodecAudioEncoder [lhead=cluster_AudioEncoderMgt];
+    MediaCodecAudioEncoder -> RtmpPublisher [ltail=cluster_AudioEncoderMgt, lhead=cluster_Publisher];
+    MediaCodecSurfaceEncoder -> RtmpPublisher [ltail=cluster_VideoEncoderMgt, lhead=cluster_Publisher];
+    /*{rank=same; CameraCapture, AudioCapture};*/
+}
+ksystreamer_digraph
+////

@@ -18,8 +18,8 @@ CDN联盟Android端推流SDK使用模块化的方式构建，可以灵活的接�
 :prebuilt: https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/prebuilt[prebuilt]
 :libunionstreamer: https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/libunionstreamer[libunionstreamer]
 :fdkaacencoder: https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/fdkaacencoder[fdkaacencoder]
-:x264encoder: https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/x264encode[x264encoder]
-:librtmppub: https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/x264encode[librtmppub]
+:x264encoder: https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/x264encoder[x264encoder]
+:librtmppub: https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/librtmppub[librtmppub]
 :docs: https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/docs[docs]
 
 {demo}:: 目录包含SDK的使用示例，以及串联各个功能模块的kit类UnionStreamer.java.

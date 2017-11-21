@@ -41,4 +41,65 @@ CDN联盟Android端推流SDK使用模块化的方式构建，可以灵活的接�
 
 {librtmppub}:: 包含了自定义RTMP推流模块的代码示例。
 
-{docs}:: 目录下为libunionstreamer基础库的javadoc文档, 也可以直接通过 https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/packages.html[GitHub Pages] 访问
+{docs}:: 目录下为libunionstreamer基础库的javadoc文档, 也可以直接通过 https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/packages.html[GitHub Pages] 访问。
+
+== SDK框架说明
+:SrcPin: https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/framework/SrcPin.html[SrcPin]
+:SinkPin: https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/framework/SinkPin.html[SinkPin]
+
+=== 使用Pin来连接各个模块
+
+该部分主要用来说明SDK内部各个模块之间连接方式以及数据流的传送机制。
+
+在搭建推流Pipeline的时候，各个模块之间的连接使用 {SrcPin} 和 {SinkPin} 来完成。
+
+* 一个Module包含若干个Pin, Module之间的连接由Pin来实现
+* Pin包含 {SrcPin} 和 {SinkPin}, 分别产生和消耗数据流
+* {SrcPin} 及 {SinkPin} 均是泛型类，创建时需要指定数据格式，相同数据格式的Pin才可以连接，例如：
+** `SrcPin<ImgTexFrame> -> SinkPin<ImgTexFrame>`
+** `SrcPin<ImgBufFrame> -> SinkPin<ImgBufFrame>`
+** `SrcPin<AudioBufFrame> -> SinkPin<AudioBufFrame>`
+** `SrcPin<ImgPacket> -> SinkPin<ImgPacket>`
+** `SrcPin<AudioPacket> -> SinkPin<AudioPacket>`
+* 一个SrcPin可以连接多个SinkPin, 一个SinkPin只能跟一个SrcPin连接；
+* 所有连接或断开连接的操作均由SrcPin端操作；
+
+==== Pin的相关操作
+
+* 调用SrcPin的connect接口连接两个模块
++
+[source, java]
+----
+public void connect(SinkPin<T> sinkPin)
+----
+
+* 调用SrcPin的disconnect接口断开连接
++
+[source, java]
+----
+// 断开所有已连接的SinkPin, recursive为true时表示需要递归断开后面所有已连接的模块
+public void disconnect (boolean recursive)
+// 断开指定的某个已连接的SinkPin，recursive为true时表示需要递归断开后面所有已连接的模块
+public void disconnect (SinkPin<T> sinkPin, boolean recursive)
+----
++
+SrcPin调用disconnect后，SinkPin端可以收到onDisconnect事件
++
+[source, java]
+----
+// 源端已断开连接，recursive为true时需要release当前模块，并递归断开后面所有已连接的模块
+public abstract void onDisconnect (boolean recursive)
+----
++
+
+* 处理onFormatChanged
++
+该接口表示数据的初始化完成以及数据格式的改变，源端数据初始化完成及发生改变时均需要触发改事件，
+Sink端一般需要在该回调中进行一些初始化的工作。
++
+** 包含SrcPin的模块需要在合适的时机触发onFormatChanged;
+** 包含SinkPin的模块需要根据需要处理SrcPin触发的onFormatChanged事件；
+
+* 处理onFrameAvailable
+** 包含SrcPin的模块需要在新的一帧数据ready时触发onFrameAvailable;
+** 包含SinkPin的模块在onFrameAvailable中可以获取新的一帧数据；

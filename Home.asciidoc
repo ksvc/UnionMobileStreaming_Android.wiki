@@ -126,7 +126,7 @@ Sink端一般需要在该回调中进行一些初始化的工作。
 
 {UnionStreamer} 类将SDK中以及各个自定义模块串联起来，提供一套完整的推流功能，可以参见其源码及下面的框图来理解SDK中各个模块的连接方式。
 
-.{UnionStreamer} 组织结构图（可以在新标签页中查看大图）
+.UnionStreamer组织结构图（可以在新标签页中查看大图）
 image::http://g.gravizo.com/source/svg/ksystreamer_digraph?https://raw.githubusercontent.com/wiki/ksvc/UnionMobileStreaming_Android/Home.asciidoc[KSYStreamer组织结构图]
 
 ////

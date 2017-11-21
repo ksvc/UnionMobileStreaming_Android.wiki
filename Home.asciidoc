@@ -14,18 +14,25 @@ CDN联盟Android端推流SDK使用模块化的方式构建，可以灵活的接�
 ```
 
 == 工程结构
+:demo: https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/demo[demo]
+:prebuilt: https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/prebuilt[prebuilt]
+:libunionstreamer: https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/libunionstreamer[libunionstreamer]
+:fdkaacencoder: https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/fdkaacencoder[fdkaacencoder]
+:x264encode: https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/x264encode[x264encode]
+:librtmppub: https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/x264encode[librtmppub]
+:docs: https://github.com/ksvc/UnionMobileStreaming_Android/tree/master/docs[docs]
 
-demo:: 目录包含SDK的使用示例，以及串联各个功能模块的kit类UnionStreamer.java.
+{demo}:: 目录包含SDK的使用示例，以及串联各个功能模块的kit类UnionStreamer.java.
 
-prebuilt:: 目录包含SDK框架及基础功能的jar/so文件，是其他各个模块的基础。
+{prebuilt}:: 目录包含SDK框架及基础功能的jar/so文件，是其他各个模块的基础。
 
-libunionstreamer:: 目录在执行./build.sh后，
+{libunionstreamer}:: 目录在执行./build.sh后，
 会将prebuilt中的基础jar/so拷贝到自己的libs目录下，作为其他模块的依赖模块。
 
-fdkaacencoder:: 目录包含了自定义fdk-aac编码库的代码示例。
+{fdkaacencoder}:: 目录包含了自定义fdk-aac编码库的代码示例。
 
-x264encode:: 目录包含了自定义x264编码库的代码示例。
+{x264encode}:: 目录包含了自定义x264编码库的代码示例。
 
-librtmppub:: 包含了自定义RTMP推流模块的代码示例。
+{librtmppub}:: 包含了自定义RTMP推流模块的代码示例。
 
-docs:: 目录下为libunionstreamer基础库的javadoc文档, 也可以直接通过 https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/packages.html[GitHub Pages] 访问
+{docs}:: 目录下为libunionstreamer基础库的javadoc文档, 也可以直接通过 https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/packages.html[GitHub Pages] 访问

@@ -121,6 +121,102 @@ Sink端一般需要在该回调中进行一些初始化的工作。
 ** 包含SrcPin的模块需要在新的一帧数据ready时触发onFrameAvailable;
 ** 包含SinkPin的模块在onFrameAvailable中可以获取新的一帧数据；
 
+=== 各主要模块介绍
+
+SDK内部主要实现了音视频的采集、处理、预览、编码和推流功能，下面将对应SDK中的类名进行说明。
+
+==== 采集模块
+
+[horizontal]
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/capture/CameraCapture.html[CameraCapture]::
+摄像头采集模块，封装了对手机Camera的相关操作，将采集到的图像输出为针对GPU的ImgTexFrame，和针对cpu的ImgBufFrame。
+
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/capture/ViewCapture.html[ViewCapture]::
+View采集模块，可以将通用的Android View以配置的fps采集输出为针对GPU的ImgTexFrame.
+
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/capture/WaterMarkCapture.html[WaterMarkCapture]::
+水印数据生成模块，生成logo图片以及时间戳的ImgTexFrame和ImgBufFrame数据。
+
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/capture/AudioCapture.html[AudioCapture]::
+麦克风采集模块，包含普通的AudioRecord采集，针对低延迟音频的OpenSLES采集，以及不占用mic，仅输出静音数据的Dummy采集方式。
+
+==== 图像处理
+
+如下列举了软编、硬编模式下基于GPU图像处理的相关模块.
+
+[horizontal]
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/filter/imgtex/ImgTexFilterMgt.html[ImgTexFilterMgt]::
+美颜滤镜的管理类，封装了美颜模块的动态替换操作。
+
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/filter/imgtex/ImgTexFilterBase.html[ImgTexFilterBase]::
+GPU Filter的基类，封装了SrcPin及SinkPin的相关操作，以及FBO的创建及复用逻辑。开发者如需自定义美颜滤镜，可以继承该基类来实现。
+
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/filter/imgtex/ImgTexScaleFilter.html[ImgTexScaleFilter]::
+该模块完成Camera所采集数据的crop、scale、rotate及颜色空间转换。
+
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/filter/imgtex/package-summary.html[ImgBeautyXXXFilter]::
+各种内置美颜滤镜的实现类。
+
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/filter/imgtex/ImgTexMixer.html[ImgTexMixer]::
+基于GPU实现的图像混合类。可以接受最多8路Texture输入，然后根据设定的渲染位置及大小，
+在MainIndex的数据到来时按照index从低到高的顺序依次将输入Texture渲染到下一级的FBO上。
+该类同时提供了scalingMode及mirror属性的设置。
+
+==== 音频处理
+
+[horizontal]
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/filter/audio/AudioFilterMgt.html[AudioFilterMgt]::
+音频滤镜的管理类，封装了对音频滤镜的动态替换操作。
+
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/filter/audio/AudioFilterBase.html[AudioFilterBase]::
+音频filter的基类，继承该类可以方便的自定义音频滤镜。
+
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/filter/audio/package-summary.html[(KSY)AudioXXXFilter]::
+SDK内部实现的各种音频Filter.
+
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/filter/audio/AudioMixer.html::
+混音处理类，可以支持最多8路音频的混合。
+
+==== 预览
+
+[horizontal]
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/filter/audio/AudioPreview.html[AudioPreview]::
+音频预览的实现类，接收AudioBufFrame并将其播放出来。
+
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/filter/imgtex/ImgTexPreview.html[ImgTexPreview]::
+图像预览的实现类，接收ImgTexFrame并将其显示在设置的view上。SDK支持创建多个ImgTexPreview，可以据此实现多种美颜滤镜的同屏对比。
+
+==== 编码
+
+编码模块负责将原始的音视频数据进行压缩，以适合网络传输或本地存储。
+
+[horizontal]
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/encoder/Encoder.html[Encoder]::
+音视频编码器的基础类。
+
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/encoder/VideoBufEncoderBase.html[VideoBufEncoderBase]::
+输入类型为ImgBufFrame的视频编码器基类。
+
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/encoder/AudioEncoderBase.html[AudioEncoderBase]::
+输入类型为AudioBufFrame的音频编码器基类。
+
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/encoder/MediaCodecSurfaceEncoder.html[MediaCodecSurfaceEncoder]::
+视频硬编的实现，根据机型本身的能力，实现了对264和265编码的支持。
+
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/encoder/MediaCodecAudioEncoder.html[MediaCodecAudioEncoder]::
+音频硬编码的实现，支持AAC LC编码。
+
+==== 封装和发布
+
+这部分负责将编码后的音视频数据封装到一起，然后按照指定的协议、格式发送到网络或保存在本地。
+
+[horizontal]
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/avAdaptor/AVAdapter.html[AVAdapter]::
+音视频交织及网络自适应模块。该类实现了推流过程中的网络统计，并可以根据实时网络状况反馈推荐的推流码率，可据此结合编码模块实现推流过程中的网络自适应。
+
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/publisher/Publisher.html[Publisher]::
+发送模块的基础实现类，可继承该类来实现自定义发送模块。
+
 === SDK各模块的连接方式
 :UnionStreamer: https://github.com/ksvc/UnionMobileStreaming_Android/blob/master/demo/src/main/java/org/opencdnunion/media/streamer/kit/UnionStreamer.java[UnionStreamer]
 

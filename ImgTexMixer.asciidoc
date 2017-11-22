@@ -65,4 +65,13 @@ public void setScalingMode(int idx, int mode);
  * 设置是否在绘制指定输入源时，进行镜像绘制.
  */
 public void setMirror(int idx, boolean mirror);
+
+/**
+ * Set main input pin, generally the camera input
+ *
+ * @param index index of the main input pin, default 0
+ */
+public final void setMainSinkPinIndex(int index) {
+    mMainSinkPinIndex = index;
+}
 ----

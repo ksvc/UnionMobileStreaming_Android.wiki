@@ -10,6 +10,9 @@
 
 ### 2.2 视频处理
 * [[图像混合|ImgTexMixer]]
+* [[内置美颜|Video_Filter_Inner]]
+* [[内置滤镜|style_filter]]
+* [[水印|WaterMark]]
 
 ### 2.3 音频处理
 * [[混音|Audio_Mixer]]

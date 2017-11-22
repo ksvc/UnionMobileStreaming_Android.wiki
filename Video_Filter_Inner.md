@@ -160,13 +160,3 @@ mStreamer.getImgTexFilterMgt().setOnErrorListener(new ImgTexFilterBase.OnErrorLi
     }
 });
 ````
-
-## 与iOS SDK美颜名称的对应关系
-
-|Android|iOS|
-|:------------------:|:---------------:|
-| KSY_FILTER_BEAUTY_DENOISE | KSYGPUDnoiseFilter |
-| KSY_FILTER_BEAUTY_SOFT | KSYGPUBeautifyPlusFilter |
-| KSY_FILTER_BEAUTY_ILLUSION | KSYGPUBeautifyExtFilter |
-| KSY_FILTER_BEAUTY_SMOOTH | KSYBeautifyFaceFilter |
-| KSY_FILTER_BEAUTY_PRO | KSYBeautifyProFilter |

@@ -71,7 +71,5 @@ public void setMirror(int idx, boolean mirror);
  *
  * @param index index of the main input pin, default 0
  */
-public final void setMainSinkPinIndex(int index) {
-    mMainSinkPinIndex = index;
-}
+public final void setMainSinkPinIndex(int index);
 ----

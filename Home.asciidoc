@@ -174,7 +174,7 @@ https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnun
 https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/filter/audio/package-summary.html[(KSY)AudioXXXFilter]::
 SDK内部实现的各种音频Filter.
 
-https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/filter/audio/AudioMixer.html::
+https://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/filter/audio/AudioMixer.html[AudioMixer]::
 混音处理类，可以支持最多8路音频的混合。
 
 ==== 预览

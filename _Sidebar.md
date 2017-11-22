@@ -9,6 +9,7 @@
 * [[音频采集|AudioCapture]]
 
 ### 2.2 视频处理
+* [[图像混合|ImgTexMixer]]
 
 ### 2.3 音频处理
 * [[混音|Audio_Mixer]]

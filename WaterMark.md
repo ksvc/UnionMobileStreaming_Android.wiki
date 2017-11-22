@@ -12,7 +12,7 @@ SDK支持图片水印的路径配置，以及直接设置Bitmap对象的方式�
 **方式二：** 指定assets目录下面的文件，需要指定前缀`assets://`，例如`mLogoPath = "assets://test.png";`
   
 # 2. 图片水印设置方式
-通过[KSYStreamer](http://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/kit/KSYStreamer.html)的接口[showWaterMarkLogo](http://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/kit/KSYStreamer.html#showWaterMarkLogo(java.lang.String,%20float,%20float,%20float,%20float,%20float))和[hideWaterMarkLogo](http://ksvc.github.io/UnionMobileStreaming_Android/docs/reference/org/opencdnunion/media/streamer/kit/KSYStreamer.html#hideWaterMarkLogo())来显示和隐藏水印
+通过[UnionStreamer.java](https://github.com/ksvc/UnionMobileStreaming_Android/blob/master/demo/src/main/java/org/opencdnunion/media/streamer/kit/UnionStreamer.java)的接口`showWaterMarkLogo`和`hideWaterMarkLogo`来显示和隐藏水印
 
 > 注意，v4.0开启水印后，在切后台的case中，需要开发者在Activity的onPause回调中hide水印，onResume中再show出来。
 
